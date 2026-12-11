@@ -4,21 +4,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merge PDF | ClipForge</title>
+<meta name="theme-color" content="#070b09">
 
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<title>Free PDF Merger Online – Combine PDF Files | ClipForge</title>
+<meta name="description" content="Merge PDF files online for free with ClipForge. Combine multiple PDF documents into one file, arrange page order and download your merged PDF.">
+<meta name="keywords" content="PDF merger, merge PDF online, combine PDF files, join PDF files, free PDF merger, PDF combiner, ClipForge">
+<meta name="author" content="ClipForge">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="https://clipforge-tools.netlify.app/pdf-merger.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF Merger Online | ClipForge">
+<meta property="og:description" content="Combine multiple PDF documents into one file with ClipForge PDF Merger. Arrange files and download your merged PDF.">
+<meta property="og:url" content="https://clipforge-tools.netlify.app/pdf-merger.html">
+<meta property="og:site_name" content="ClipForge">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PDF Merger Online | ClipForge">
+<meta name="twitter:description" content="Merge multiple PDF files into one document using ClipForge.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ClipForge PDF Merger",
+  "url": "https://clipforge-tools.netlify.app/pdf-merger.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and an internet connection to load PDF-Lib.",
+  "description": "A free browser-based PDF merger that combines multiple PDF documents into one file.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070b09;color:#eaffef;font-family:Arial,sans-serif}
-header{padding:20px 6%;border-bottom:1px solid #244332;display:flex;justify-content:space-between}
+body{margin:0;background:#070b09;color:#eaffef;font-family:Arial,sans-serif;line-height:1.6}
+header{padding:20px 6%;border-bottom:1px solid #244332;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:bold;color:#39ff75;text-decoration:none}
 header a:last-child{color:#8cecff;text-decoration:none}
 main{max-width:850px;width:92%;margin:40px auto}
-h1{font-size:36px;margin-bottom:8px}
-p{color:#b0c5b6;line-height:1.5}
+h1{font-size:36px;margin-bottom:8px;line-height:1.2}
+h1 span{color:#39ff75}
+p{color:#b0c5b6;line-height:1.6}
 .panel{background:#0d1511;border:1px solid #294735;border-radius:16px;padding:22px}
-.drop{padding:35px 15px;text-align:center;border:2px dashed #39a75f;border-radius:12px;background:#0a1710}
+.drop{padding:35px 15px;text-align:center;border:2px dashed #39a75f;border-radius:12px;background:#0a1710;cursor:pointer}
+.drop:hover{border-color:#39ff75}
 button{background:#39ff75;color:#061009;border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
 .secondary{background:transparent;color:white;border:1px solid #496454}
@@ -33,13 +69,28 @@ input{display:none}
 .controls button{padding:8px 10px}
 .actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .actions button{flex:1;min-width:140px}
-#status{display:none;padding:13px;margin-top:15px;border-radius:9px;line-height:1.5}
+#status{display:none;padding:13px;margin-top:15px;border-radius:9px;line-height:1.5;overflow-wrap:anywhere}
 #status.show{display:block}
 .ok{background:#10291a;border:1px solid #398452;color:#baffcb}
 .err{background:#301818;border:1px solid #784040;color:#ffc5c5}
 .note{font-size:13px;margin-top:20px}
-footer{text-align:center;color:#819589;padding:25px}
-@media(max-width:550px){.file{flex-wrap:wrap}.controls{width:100%}h1{font-size:29px}}
+.info-section{margin-top:22px;background:#0d1511;border:1px solid #294735;border-radius:16px;padding:22px}
+.info-section h2{color:#eaffef;font-size:22px;margin-top:20px}
+.info-section h2:first-child{margin-top:0}
+.info-section h3{color:#d8ffe3;font-size:17px;margin-bottom:5px}
+.info-section li{color:#b0c5b6;margin-bottom:8px}
+.info-section a{color:#8cecff;text-decoration:none}
+.info-section a:hover{color:#39ff75}
+footer{text-align:center;color:#819589;padding:25px;border-top:1px solid #244332;margin-top:40px}
+.footer-links{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
+.footer-links a{color:#8cecff;text-decoration:none}
+.footer-links a:hover{color:#39ff75}
+@media(max-width:550px){
+.file{flex-wrap:wrap}
+.controls{width:100%}
+h1{font-size:29px}
+.panel,.info-section{padding:17px}
+}
 </style>
 </head>
 
@@ -50,18 +101,20 @@ footer{text-align:center;color:#819589;padding:25px}
 </header>
 
 <main>
-<h1>Merge PDF Files</h1>
-<p>Combine multiple PDF documents into one file. Arrange their order and download your merged PDF.</p>
+<section>
+<h1>Free <span>PDF Merger</span> Online</h1>
+<p>Combine multiple PDF documents into one file with ClipForge PDF Merger. Add your PDF files, arrange their order and download a single merged PDF document. Simple, free and browser-based.</p>
+</section>
 
-<div class="panel">
-<div class="drop" id="drop">
-<h2>＋ Add PDF files</h2>
+<section class="panel">
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Add PDF files">
+<h2>＋ Add PDF Files</h2>
 <p>Choose multiple PDFs or drag and drop them here.</p>
 <button type="button" id="choose">Choose PDF Files</button>
 <input id="picker" type="file" accept=".pdf,application/pdf" multiple>
 </div>
 
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px;flex-wrap:wrap">
 <strong>Your PDF files</strong>
 <span id="count">0 files</span>
 </div>
@@ -78,12 +131,84 @@ footer{text-align:center;color:#819589;padding:25px}
 <div id="status" role="status" aria-live="polite"></div>
 
 <p class="note">🔒 Privacy: PDF files are processed in your browser and are not uploaded to the ClipForge server. Internet is required to load the PDF library. Password-protected PDFs may not work.</p>
-</div>
+</section>
+
+<section class="info-section">
+<h2>How to Merge PDF Files Online</h2>
+<p>Using ClipForge PDF Merger is simple. Follow these steps to combine your PDF documents:</p>
+<ol>
+<li>Click Choose PDF Files or drag and drop multiple PDF documents.</li>
+<li>Check the list of selected PDF files.</li>
+<li>Use the up and down buttons to arrange the files in your preferred order.</li>
+<li>Remove any file you do not want to include.</li>
+<li>Click Merge &amp; Download to combine the selected PDFs.</li>
+<li>Your merged PDF will be downloaded to your device.</li>
+</ol>
+
+<h2>Why Use ClipForge PDF Merger?</h2>
+<ul>
+<li>Free online PDF merging tool.</li>
+<li>Combine multiple PDF documents into one file.</li>
+<li>Arrange the order of documents before merging.</li>
+<li>Remove unwanted PDF files from the list.</li>
+<li>Browser-based processing without uploading PDFs to a ClipForge server.</li>
+<li>Simple interface for desktop and mobile browsers.</li>
+<li>No account or registration required.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is ClipForge PDF Merger free?</h3>
+<p>Yes. ClipForge PDF Merger is free to use. You can combine multiple PDF documents directly in your browser.</p>
+
+<h3>2. How many PDF files can I merge?</h3>
+<p>You can select multiple PDF files. Each individual input PDF must be 50 MB or smaller. The practical total you can process also depends on your device's available memory.</p>
+
+<h3>3. Can I change the order of PDF files?</h3>
+<p>Yes. Use the up and down arrow buttons beside each file to arrange the documents before merging.</p>
+
+<h3>4. Are my PDF files uploaded to a server?</h3>
+<p>No. The selected PDF documents are processed in your browser. This page does not upload your PDF files to a ClipForge server. The PDF-Lib library is loaded from a CDN.</p>
+
+<h3>5. Can I merge password-protected PDFs?</h3>
+<p>Password-protected PDFs may not work with this tool. You may need an accessible, unlocked PDF file.</p>
+
+<h3>6. Do I need to install software?</h3>
+<p>No installation is required. Open ClipForge PDF Merger in a modern browser with JavaScript enabled. An internet connection is needed to load the PDF library.</p>
+
+<h3>7. Will merging change the original PDF files?</h3>
+<p>No. The tool creates a new merged PDF file. Your original PDF files remain unchanged on your device.</p>
+
+<h2>Explore More Free PDF and Image Tools</h2>
+<p>Discover more useful browser-based tools on ClipForge:</p>
+<ul>
+<li><a href="pdf-compressor.html">PDF Compressor</a> – optimize and compare PDF file sizes.</li>
+<li><a href="pdf-to-images.html">PDF to Images</a> – convert PDF pages into image files.</li>
+<li><a href="image-to-pdf.html">Image to PDF</a> – convert images into PDF documents.</li>
+<li><a href="image-compressor.html">Image Compressor</a> – reduce image file sizes.</li>
+<li><a href="gif-to-jpg-frames.html">GIF to JPG Frames</a> – extract frames from GIF files.</li>
+<li><a href="index.html">ClipForge Home</a> – explore more free online tools.</li>
+</ul>
+</section>
 </main>
 
-<footer>ClipForge · PDF Tools</footer>
+<footer>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms &amp; Conditions</a>
+<a href="contact.html">Contact Us</a>
+<a href="https://a4sadityanand.netlify.app/" target="_blank" rel="noopener noreferrer">All Izz Well</a>
+</div>
+<p>ClipForge © 2026. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 <script>
+"use strict";
+
 const picker = document.getElementById("picker");
 const drop = document.getElementById("drop");
 const choose = document.getElementById("choose");
@@ -103,7 +228,7 @@ function sizeText(bytes){
   return (bytes/(1024*1024)).toFixed(2) + " MB";
 }
 
-function status(message, error=false){
+function status(message,error=false){
   statusBox.textContent = message;
   statusBox.className = "show " + (error ? "err" : "ok");
 }
@@ -184,6 +309,8 @@ function move(index,step){
 }
 
 function addFiles(selected){
+  if(busy) return;
+
   let added = 0;
   let rejected = [];
 
@@ -194,6 +321,10 @@ function addFiles(selected){
     }
     if(file.size > MAX_SIZE){
       rejected.push(file.name + " exceeds 50 MB");
+      continue;
+    }
+    if(file.size === 0){
+      rejected.push(file.name + " is empty");
       continue;
     }
     if(files.some(f=>f.name===file.name && f.size===file.size && f.lastModified===file.lastModified)){
@@ -210,10 +341,20 @@ function addFiles(selected){
   else if(added) status(added+" PDF file(s) added.");
 }
 
-choose.addEventListener("click",()=>{if(!busy) picker.click()});
+choose.addEventListener("click",()=>{
+  if(!busy) picker.click();
+});
+
 drop.addEventListener("click",e=>{
   if(e.target.closest("button")) return;
   if(!busy) picker.click();
+});
+
+drop.addEventListener("keydown",e=>{
+  if((e.key==="Enter" || e.key===" ") && !busy){
+    e.preventDefault();
+    picker.click();
+  }
 });
 
 picker.addEventListener("change",()=>{
@@ -276,15 +417,17 @@ merge.addEventListener("click",async()=>{
     }
 
     status("Preparing your merged PDF...");
-    const bytes = await output.save();
-    const blob = new Blob([bytes],{type:"application/pdf"});
+    const outputBytes = await output.save();
+    const blob = new Blob([outputBytes],{type:"application/pdf"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
+
     a.href=url;
     a.download="clipforge-merged.pdf";
     document.body.appendChild(a);
     a.click();
     a.remove();
+
     setTimeout(()=>URL.revokeObjectURL(url),30000);
 
     status("Success! Merged "+files.length+" PDFs. Output size: "+sizeText(blob.size));
