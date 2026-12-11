@@ -5,8 +5,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b10">
-<meta name="description" content="Compress images locally in your browser with ClipForge.">
-<title>Image Compressor | ClipForge</title>
+
+<title>Free Image Compressor Online - JPG, PNG, WebP | ClipForge</title>
+<meta name="description" content="Compress images online for free with ClipForge. Reduce JPG, PNG and WebP image file sizes, adjust quality, preview results and download images. Private browser-based processing.">
+<meta name="keywords" content="image compressor, compress image online, free image compressor, reduce image size, JPG compressor, JPEG compressor, PNG compressor, WebP compressor, image size reducer, compress images without uploading">
+<meta name="author" content="ClipForge">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://clipforge-tools.netlify.app/image-compressor.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Compressor Online | ClipForge">
+<meta property="og:description" content="Compress JPG, PNG and WebP images online. Adjust quality, compare file sizes and download your optimized image.">
+<meta property="og:url" content="https://clipforge-tools.netlify.app/image-compressor.html">
+<meta property="og:site_name" content="ClipForge">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Image Compressor Online | ClipForge">
+<meta name="twitter:description" content="Reduce image file sizes directly in your browser with ClipForge.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ClipForge Image Compressor",
+  "url": "https://clipforge-tools.netlify.app/image-compressor.html",
+  "description": "A free browser-based image compressor for JPG, PNG, WebP, BMP and supported AVIF output formats.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "browserRequirements": "Requires a modern browser with HTML Canvas support."
+}
+</script>
 
 <style>
 :root {
@@ -65,6 +98,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .result-banner.show{display:block}.result-banner h3{margin:0 0 8px;color:var(--green)}
 .result-number{font-size:27px;font-weight:900}
 .note{border-left:3px solid var(--cyan);background:var(--panel2);padding:13px 15px;border-radius:7px;color:var(--muted);font-size:13px}
+.seo-content{color:var(--muted)}
+.seo-content h2,.seo-content h3{color:var(--text);margin-top:24px}
+.seo-content h2:first-child{margin-top:0}
+.seo-content ul{padding-left:22px}
+.faq-item{border-top:1px solid var(--line);padding:14px 0}
+.faq-item h3{font-size:16px;margin:0 0 7px;color:var(--text)}
+.faq-item p{margin:0;color:var(--muted)}
+.tool-links{display:flex;flex-wrap:wrap;gap:12px}
+.tool-links a{border:1px solid var(--line);background:var(--panel2);padding:10px 14px;border-radius:9px}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
 @media(max-width:650px){
  .settings-grid,.preview-grid{grid-template-columns:1fr}
@@ -78,7 +120,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <header>
   <div class="container nav">
     <a class="logo" href="index.html">CLIPFORGE</a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="image-compressor.html">Image Compressor</a>
       <a href="about.html">About</a>
@@ -88,14 +130,15 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </header>
 
 <main class="container">
+
   <section class="heading">
-    <h1>Image <span>Compressor</span></h1>
-    <p>Compress images in your browser, compare file sizes and download the result. Your image is processed locally.</p>
+    <h1>Free Online <span>Image Compressor</span></h1>
+    <p>Compress images online for free. Reduce JPG, PNG and WebP image file sizes, compare original and processed images, and download your result directly from your browser.</p>
   </section>
 
   <section class="card">
-    <h2>1. Choose an image</h2>
-    <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+    <h2>1. Choose an Image</h2>
+    <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Select or drop an image">
       <div class="upload-symbol">＋</div>
       <strong>Click to select or drop an image here</strong>
       <span class="muted">Common image formats supported by your browser</span><br>
@@ -106,10 +149,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   </section>
 
   <section class="card">
-    <h2>2. Compression settings</h2>
+    <h2>2. Compression Settings</h2>
     <div class="settings-grid">
       <div class="setting">
-        <label for="format">Output format</label>
+        <label for="format">Output Format</label>
         <select id="format">
           <option value="image/jpeg">JPEG / JPG (.jpg)</option>
           <option value="image/png">PNG (.png)</option>
@@ -122,7 +165,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 
       <div class="setting">
         <div class="quality-row">
-          <label for="quality">Image quality</label>
+          <label for="quality">Image Quality</label>
           <span class="quality-value" id="qualityValue">75%</span>
         </div>
         <input type="range" id="quality" min="10" max="100" value="75" step="5">
@@ -138,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   </section>
 
   <section class="card">
-    <h2>3. Preview and compare</h2>
+    <h2>3. Preview and Compare Image Size</h2>
     <div class="preview-grid">
       <div class="preview-box">
         <h3>Original Image</h3>
@@ -149,9 +192,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
         <div class="file-info" id="originalInfo">File size: —</div>
       </div>
       <div class="preview-box">
-        <h3>Processed Image</h3>
+        <h3>Compressed Image</h3>
         <div class="image-stage">
-          <img id="compressedPreview" alt="Processed image preview">
+          <img id="compressedPreview" alt="Compressed image preview">
           <div class="placeholder" id="compressedPlaceholder">Your processed image appears here.</div>
         </div>
         <div class="file-info" id="compressedInfo">File size: —</div>
@@ -166,11 +209,88 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
     </div>
   </section>
 
+  <section class="card seo-content">
+    <h2>Compress Images Online for Free</h2>
+    <p>ClipForge Image Compressor is a free online tool that helps reduce image file sizes directly in your browser. Select an image, choose an output format, adjust image quality and download the processed file.</p>
+
+    <h3>Supported Image Output Formats</h3>
+    <ul>
+      <li><strong>JPG / JPEG:</strong> A widely compatible format for photographs and everyday images.</li>
+      <li><strong>PNG:</strong> Useful for graphics and images that need transparency.</li>
+      <li><strong>WebP:</strong> A modern image format that can provide smaller files.</li>
+      <li><strong>BMP:</strong> A bitmap format that may create larger files.</li>
+      <li><strong>AVIF:</strong> Available when your browser supports AVIF image encoding.</li>
+    </ul>
+
+    <h3>How to Compress an Image</h3>
+    <ol>
+      <li>Select an image from your device or drag it into the upload area.</li>
+      <li>Choose your preferred output format.</li>
+      <li>Adjust the image quality slider when supported.</li>
+      <li>Click the Compress Image button.</li>
+      <li>Compare the original and processed file sizes.</li>
+      <li>Click Download Image to save the result.</li>
+    </ol>
+
+    <h3>Private Browser-Based Image Processing</h3>
+    <p>Image processing takes place locally in your browser using Canvas. This page does not contain code that uploads selected images to a ClipForge server. Your browser must support the selected input and output formats.</p>
+
+    <h3>Explore More Free ClipForge Tools</h3>
+    <div class="tool-links">
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="pdf-to-images.html">PDF to Images</a>
+      <a href="pdf-compressor.html">PDF Compressor</a>
+      <a href="pdf-merger.html">PDF Merger</a>
+      <a href="gif-to-jpg-frames.html">GIF to JPG Frames</a>
+      <a href="python-tools.html">Python Tools</a>
+    </div>
+  </section>
+
+  <section class="card seo-content">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>1. Is ClipForge Image Compressor free?</h3>
+      <p>Yes. You can use this image compressor online for free.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>2. Can I compress JPG images?</h3>
+      <p>Yes. Select JPEG / JPG as the output format and adjust the quality slider.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>3. Can I compress PNG images?</h3>
+      <p>Yes. PNG output is supported. The quality slider does not apply to PNG output.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>4. Are my images uploaded to a server?</h3>
+      <p>No image upload to a ClipForge server is performed by this page. Processing happens in your browser.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>5. What is the maximum image size?</h3>
+      <p>The maximum input file size supported by this tool is 20 MB.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>6. Why is my compressed image larger?</h3>
+      <p>Some output formats or quality settings can create a larger file than the original. Try another format or a different quality setting.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>7. Does this tool support animated GIF files?</h3>
+      <p>No. Animated GIF files are intentionally excluded from this tool.</p>
+    </div>
+  </section>
+
   <section class="card">
-    <h2>Privacy and format information</h2>
+    <h2>Privacy and Format Information</h2>
     <p class="note">This page processes the image in your browser and contains no code that uploads it to a ClipForge server. Browser support varies by input and output format.</p>
     <p class="muted">JPEG, PNG, WebP and BMP output are provided here. AVIF export depends on browser support. GIF output is intentionally excluded. Animated images are not preserved by Canvas processing. HEIC, TIFF and other input formats may not open in every browser.</p>
   </section>
+
 </main>
 
 <footer>
@@ -429,7 +549,6 @@ async function compressImage() {
         ["image/jpeg", "image/webp", "image/avif"].includes(type) ? quality : undefined
       );
 
-      /* Never label a PNG fallback as AVIF/WebP/JPEG. */
       if (blob.type !== type) {
         throw new Error(
           type === "image/avif"
