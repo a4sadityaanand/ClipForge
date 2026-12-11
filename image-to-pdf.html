@@ -4,63 +4,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image to PDF | ClipForge</title>
+
+<title>Free Image to PDF Converter Online | ClipForge</title>
+
+<meta name="description" content="Convert JPG, PNG and WebP images to PDF online for free with ClipForge. Combine multiple images, arrange their order and choose A4, Letter or custom page size.">
+
+<meta name="keywords" content="image to pdf, JPG to PDF, PNG to PDF, convert image to PDF online, free image to PDF converter, multiple images to PDF, online PDF maker">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://clipforge-tools.netlify.app/image-to-pdf.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image to PDF Converter Online | ClipForge">
+<meta property="og:description" content="Convert multiple JPG, PNG and WebP images into one PDF document for free.">
+<meta property="og:url" content="https://clipforge-tools.netlify.app/image-to-pdf.html">
+<meta property="og:site_name" content="ClipForge">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Image to PDF Converter | ClipForge">
+<meta name="twitter:description" content="Convert images into PDF online. Free, simple and browser-based.">
+
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ClipForge Image to PDF Converter",
+  "url": "https://clipforge-tools.netlify.app/image-to-pdf.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Free online tool to convert JPG, PNG and WebP images into PDF documents.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070b09;color:#eaffef;font-family:Arial,sans-serif}
-header{padding:20px 6%;border-bottom:1px solid #254432;display:flex;justify-content:space-between;gap:12px}
-.logo{font-size:23px;font-weight:bold;color:#39ff75;text-decoration:none}
-header a:last-child{color:#8cecff;text-decoration:none}
-main{max-width:900px;width:92%;margin:38px auto}
-h1{font-size:35px;margin-bottom:8px}
-p{color:#b0c5b6;line-height:1.6}
-.panel{background:#0d1511;border:1px solid #294735;border-radius:16px;padding:22px}
-.drop{padding:30px 15px;text-align:center;border:2px dashed #39a75f;border-radius:12px;background:#0a1710}
-button{background:#39ff75;color:#061009;border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.4;cursor:not-allowed}
-.secondary{background:transparent;color:white;border:1px solid #496454}
-.remove{background:#301818;color:#ffaaaa;border:1px solid #784040}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:#070b09;
+ color:#eaffef;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:20px 6%;
+ border-bottom:1px solid #254432;
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:#39ff75;
+ text-decoration:none;
+}
+
+header a:last-child{
+ color:#8cecff;
+ text-decoration:none;
+}
+
+main{
+ max-width:900px;
+ width:92%;
+ margin:38px auto;
+}
+
+h1{
+ font-size:35px;
+ margin-bottom:8px;
+}
+
+h2{color:#eaffef}
+
+p{
+ color:#b0c5b6;
+ line-height:1.6;
+}
+
+.panel{
+ background:#0d1511;
+ border:1px solid #294735;
+ border-radius:16px;
+ padding:22px;
+}
+
+.drop{
+ padding:30px 15px;
+ text-align:center;
+ border:2px dashed #39a75f;
+ border-radius:12px;
+ background:#0a1710;
+}
+
+button{
+ background:#39ff75;
+ color:#061009;
+ border:0;
+ border-radius:8px;
+ padding:11px 15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.secondary{
+ background:transparent;
+ color:white;
+ border:1px solid #496454;
+}
+
+.remove{
+ background:#301818;
+ color:#ffaaaa;
+ border:1px solid #784040;
+}
+
 input[type=file]{display:none}
-.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
-.field{background:#122019;border:1px solid #294735;border-radius:10px;padding:14px}
-label{display:block;font-weight:bold;margin-bottom:9px}
-select{width:100%;padding:10px;border-radius:7px;border:1px solid #426251;background:#07100b;color:white}
-#list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.item{display:flex;align-items:center;gap:12px;padding:12px;background:#122019;border:1px solid #294735;border-radius:10px}
-.item img{width:60px;height:65px;object-fit:contain;background:#07100b;border-radius:5px}
-.info{flex:1;min-width:0;overflow-wrap:anywhere}
-.small{font-size:12px;color:#a5b9aa;margin-top:5px}
-.controls{display:flex;gap:5px;flex-wrap:wrap}
+
+.options{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:14px;
+ margin-top:20px;
+}
+
+.field{
+ background:#122019;
+ border:1px solid #294735;
+ border-radius:10px;
+ padding:14px;
+}
+
+label{
+ display:block;
+ font-weight:bold;
+ margin-bottom:9px;
+}
+
+select{
+ width:100%;
+ padding:10px;
+ border-radius:7px;
+ border:1px solid #426251;
+ background:#07100b;
+ color:white;
+}
+
+#list{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ margin-top:18px;
+}
+
+.item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px;
+ background:#122019;
+ border:1px solid #294735;
+ border-radius:10px;
+}
+
+.item img{
+ width:60px;
+ height:65px;
+ object-fit:contain;
+ background:#07100b;
+ border-radius:5px;
+}
+
+.info{
+ flex:1;
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+
+.small{
+ font-size:12px;
+ color:#a5b9aa;
+ margin-top:5px;
+}
+
+.controls{
+ display:flex;
+ gap:5px;
+ flex-wrap:wrap;
+}
+
 .controls button{padding:8px 10px}
-.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.actions button{flex:1;min-width:145px}
-#status{display:none;padding:13px;margin-top:16px;border-radius:9px;line-height:1.5}
+
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+ flex-wrap:wrap;
+}
+
+.actions button{
+ flex:1;
+ min-width:145px;
+}
+
+#status{
+ display:none;
+ padding:13px;
+ margin-top:16px;
+ border-radius:9px;
+ line-height:1.5;
+}
+
 #status.show{display:block}
-.ok{background:#10291a;border:1px solid #398452;color:#baffcb}
-.err{background:#301818;border:1px solid #784040;color:#ffc5c5}
-.note{font-size:13px;margin-top:20px}
-footer{text-align:center;color:#819589;padding:25px}
-@media(max-width:550px){h1{font-size:29px}.panel{padding:14px}.item{flex-wrap:wrap}.controls{width:100%}}
+
+.ok{
+ background:#10291a;
+ border:1px solid #398452;
+ color:#baffcb;
+}
+
+.err{
+ background:#301818;
+ border:1px solid #784040;
+ color:#ffc5c5;
+}
+
+.note{
+ font-size:13px;
+ margin-top:20px;
+}
+
+.content-section{
+ margin-top:35px;
+ padding:22px;
+ background:#0d1511;
+ border:1px solid #294735;
+ border-radius:14px;
+}
+
+.content-section h2{
+ font-size:23px;
+ color:#39ff75;
+}
+
+.content-section h3{
+ font-size:17px;
+ color:#8cecff;
+ margin-top:22px;
+}
+
+.content-section p{
+ color:#b0c5b6;
+ line-height:1.8;
+}
+
+.related-links{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+ margin-top:18px;
+}
+
+.related-links a{
+ display:block;
+ padding:14px;
+ border:1px solid #294735;
+ border-radius:9px;
+ color:#39ff75;
+ text-decoration:none;
+ background:#122019;
+}
+
+.related-links a:hover{
+ border-color:#39ff75;
+ background:#172c20;
+}
+
+footer{
+ text-align:center;
+ color:#819589;
+ padding:25px;
+ border-top:1px solid #254432;
+ margin-top:40px;
+}
+
+footer a{
+ color:#39ff75;
+ text-decoration:none;
+}
+
+@media(max-width:550px){
+ h1{font-size:29px}
+ .panel{padding:14px}
+ .item{flex-wrap:wrap}
+ .controls{width:100%}
+ .content-section{padding:16px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <a href="index.html" class="logo">ClipForge</a>
 <a href="index.html">← Back to tools</a>
 </header>
 
 <main>
-<h1>Image to PDF</h1>
-<p>Convert JPG, PNG, WebP and other supported images into one PDF document.</p>
+
+<h1>Free Image to PDF Converter Online</h1>
+
+<p>
+Convert JPG, PNG, WebP and other supported images into one PDF document.
+Use this free online image to PDF converter to combine multiple pictures,
+arrange their order and create a PDF directly in your browser.
+</p>
 
 <div class="panel">
+
 <div class="drop" id="drop">
 <h2>＋ Add Images</h2>
 <p>Select multiple images or drag and drop them here.</p>
+
 <button type="button" id="choose">Choose Images</button>
+
 <input type="file" id="picker" accept="image/*" multiple>
 </div>
 
@@ -69,9 +353,12 @@ footer{text-align:center;color:#819589;padding:25px}
 <span id="count">0 images</span>
 </div>
 
-<div id="list"><p>No images selected yet.</p></div>
+<div id="list">
+<p>No images selected yet.</p>
+</div>
 
 <div class="options">
+
 <div class="field">
 <label for="paper">PDF page size</label>
 <select id="paper">
@@ -98,6 +385,7 @@ footer{text-align:center;color:#819589;padding:25px}
 <option value="20">Large (20 mm)</option>
 </select>
 </div>
+
 </div>
 
 <div class="actions">
@@ -107,14 +395,135 @@ footer{text-align:center;color:#819589;padding:25px}
 
 <div id="status" role="status" aria-live="polite"></div>
 
-<p class="note">🔒 Privacy: Images are processed in your browser and are not uploaded to ClipForge. Internet is required to load the PDF library. Very large images may use significant memory.</p>
+<p class="note">
+🔒 Privacy: Images are processed in your browser and are not uploaded to ClipForge.
+Internet is required to load the PDF library. Very large images may use significant memory.
+</p>
+
 </div>
+
+<!-- SEO CONTENT -->
+
+<section class="content-section">
+
+<h2>Convert Images to PDF Online for Free</h2>
+
+<p>
+Need to convert pictures into a PDF file? ClipForge provides a simple
+image to PDF converter that helps you turn multiple images into a single
+PDF document. You can upload JPG, JPEG, PNG and WebP images and create
+your PDF without installing additional software.
+</p>
+
+<h3>How to Convert JPG or PNG to PDF?</h3>
+
+<p>
+1. Click the Choose Images button.
+<br>
+2. Select one or more images from your device.
+<br>
+3. Arrange the images in your preferred order.
+<br>
+4. Choose A4, Letter or Fit to Image page size.
+<br>
+5. Select the page orientation and margin.
+<br>
+6. Click Create PDF &amp; Download.
+</p>
+
+<h3>Features of ClipForge Image to PDF</h3>
+
+<p>
+<strong>Multiple Images:</strong> Combine several pictures into one PDF document.
+<br>
+<strong>Image Ordering:</strong> Move images up or down before creating the PDF.
+<br>
+<strong>Page Sizes:</strong> Select A4, Letter or Fit to Image.
+<br>
+<strong>Orientation:</strong> Choose portrait or landscape.
+<br>
+<strong>Custom Margins:</strong> Select the margin that suits your document.
+<br>
+<strong>Browser Processing:</strong> Your selected images are processed locally in your browser.
+</p>
+
+<h3>Why Use an Online Image to PDF Converter?</h3>
+
+<p>
+An image to PDF converter is useful when you want to combine scanned
+documents, photographs, notes or other pictures into one easy-to-share
+PDF file. ClipForge makes this process simple with free browser-based
+conversion.
+</p>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="content-section">
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is ClipForge Image to PDF free?</h3>
+<p>Yes. You can use this image to PDF converter for free.</p>
+
+<h3>2. Which image formats are supported?</h3>
+<p>Common browser-supported image formats such as JPG, PNG and WebP can be selected.</p>
+
+<h3>3. Can I convert multiple images into one PDF?</h3>
+<p>Yes. Select multiple images and combine them into a single PDF document.</p>
+
+<h3>4. Can I change the order of images?</h3>
+<p>Yes. Use the up and down buttons to arrange your images before creating the PDF.</p>
+
+<h3>5. Are my images uploaded to ClipForge?</h3>
+<p>No. Image processing takes place in your browser. The PDF library is loaded from an external CDN.</p>
+
+<h3>6. Can I select A4 page size?</h3>
+<p>Yes. You can select A4, Letter or Fit to Image as the PDF page size.</p>
+
+</section>
+
+<!-- RELATED TOOLS -->
+
+<section class="content-section">
+
+<h2>Explore More Free Tools</h2>
+
+<p>
+Explore other useful ClipForge tools for working with images and PDF documents.
+</p>
+
+<div class="related-links">
+
+<a href="pdf-to-images.html">PDF to Images Converter →</a>
+
+<a href="pdf-compressor.html">PDF Compressor →</a>
+
+<a href="pdf-merger.html">Merge PDF Files →</a>
+
+<a href="image-compressor.html">Image Compressor →</a>
+
+</div>
+
+</section>
+
 </main>
 
-<footer>ClipForge · Image Tools</footer>
+<footer>
+ClipForge · Free Online Tools
+<br><br>
+<a href="index.html">Home</a> |
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a>
+<br><br>
+ClipForge © 2026. All rights reserved.
+</footer>
 
 <script>
 (() => {
+
 const picker=document.getElementById("picker");
 const choose=document.getElementById("choose");
 const drop=document.getElementById("drop");
@@ -129,6 +538,7 @@ const margin=document.getElementById("margin");
 
 let images=[];
 let busy=false;
+
 const MAX_SIZE=25*1024*1024;
 
 function showStatus(message,error=false){
@@ -137,10 +547,13 @@ function showStatus(message,error=false){
 }
 
 function render(){
+
  count.textContent=images.length+(images.length===1?" image":" images");
+
  make.disabled=busy||images.length===0;
  clear.disabled=busy||images.length===0;
  choose.disabled=busy;
+
  list.replaceChildren();
 
  if(!images.length){
@@ -151,6 +564,7 @@ function render(){
  }
 
  images.forEach((item,index)=>{
+
   const row=document.createElement("div");
   row.className="item";
 
@@ -191,6 +605,7 @@ function render(){
   remove.className="remove";
   remove.textContent="Remove";
   remove.disabled=busy;
+
   remove.onclick=()=>{
    URL.revokeObjectURL(item.url);
    images.splice(index,1);
@@ -201,88 +616,138 @@ function render(){
   controls.append(up,down,remove);
   row.append(img,info,controls);
   list.appendChild(row);
+
  });
+
 }
 
 function move(index,step){
+
  const target=index+step;
+
  if(target<0||target>=images.length||busy)return;
+
  [images[index],images[target]]=[images[target],images[index]];
+
  render();
 }
 
 function addFiles(selected){
+
  let added=0;
  let errors=[];
 
  for(const file of Array.from(selected)){
+
   if(!file.type.startsWith("image/")){
    errors.push(file.name+" is not an image");
    continue;
   }
+
   if(file.size>MAX_SIZE){
    errors.push(file.name+" exceeds 25 MB");
    continue;
   }
-  if(images.some(x=>x.file.name===file.name&&x.file.size===file.size&&x.file.lastModified===file.lastModified)){
+
+  if(images.some(x=>
+   x.file.name===file.name&&
+   x.file.size===file.size&&
+   x.file.lastModified===file.lastModified
+  )){
    errors.push(file.name+" is already added");
    continue;
   }
-  images.push({file,url:URL.createObjectURL(file)});
+
+  images.push({
+   file,
+   url:URL.createObjectURL(file)
+  });
+
   added++;
+
  }
 
  render();
- if(errors.length)showStatus(errors.join(" | "),true);
- else if(added)showStatus(added+" image(s) added. Arrange their order before creating the PDF.");
+
+ if(errors.length){
+  showStatus(errors.join(" | "),true);
+ }
+ else if(added){
+  showStatus(added+" image(s) added. Arrange their order before creating the PDF.");
+ }
+
 }
 
-choose.addEventListener("click",()=>{if(!busy)picker.click()});
+choose.addEventListener("click",()=>{
+ if(!busy)picker.click();
+});
+
 drop.addEventListener("click",e=>{
  if(!e.target.closest("button")&&!busy)picker.click();
 });
+
 picker.addEventListener("change",()=>{
  addFiles(picker.files);
  picker.value="";
 });
 
-["dragenter","dragover"].forEach(type=>drop.addEventListener(type,e=>{
- e.preventDefault();
- if(!busy)drop.style.borderColor="#39ff75";
-}));
-["dragleave","drop"].forEach(type=>drop.addEventListener(type,e=>{
- e.preventDefault();
- drop.style.borderColor="#39a75f";
-}));
+["dragenter","dragover"].forEach(type=>
+ drop.addEventListener(type,e=>{
+  e.preventDefault();
+  if(!busy)drop.style.borderColor="#39ff75";
+ })
+);
+
+["dragleave","drop"].forEach(type=>
+ drop.addEventListener(type,e=>{
+  e.preventDefault();
+  drop.style.borderColor="#39a75f";
+ })
+);
+
 drop.addEventListener("drop",e=>{
  if(!busy)addFiles(e.dataTransfer.files);
 });
 
 clear.addEventListener("click",()=>{
+
  if(busy)return;
+
  images.forEach(item=>URL.revokeObjectURL(item.url));
+
  images=[];
+
  statusBox.className="";
+
  render();
+
 });
 
 function loadImage(file){
+
  return new Promise((resolve,reject)=>{
+
   const img=new Image();
   const url=URL.createObjectURL(file);
+
   img.onload=()=>{
    URL.revokeObjectURL(url);
    resolve(img);
   };
+
   img.onerror=()=>{
    URL.revokeObjectURL(url);
    reject(new Error("Could not open image: "+file.name));
   };
+
   img.src=url;
+
  });
+
 }
 
 make.addEventListener("click",async()=>{
+
  if(busy||images.length===0)return;
 
  if(!window.jspdf||!window.jspdf.jsPDF){
@@ -294,7 +759,9 @@ make.addEventListener("click",async()=>{
  render();
 
  try{
+
   const {jsPDF}=window.jspdf;
+
   const pdf=new jsPDF({
    orientation:orientation.value,
    unit:"mm",
@@ -305,78 +772,139 @@ make.addEventListener("click",async()=>{
   const marginMM=Number(margin.value);
 
   for(let i=0;i<images.length;i++){
+
    const item=images[i];
-   showStatus("Adding image "+(i+1)+" of "+images.length+": "+item.file.name);
+
+   showStatus(
+    "Adding image "+(i+1)+" of "+images.length+": "+item.file.name
+   );
 
    const img=await loadImage(item.file);
+
    const isFit=paper.value==="fit";
 
    let pageW,pageH;
+
    if(isFit){
+
     pageW=img.width*25.4/96;
     pageH=img.height*25.4/96;
+
     const maxSide=500;
-    const factor=Math.min(1,maxSide/Math.max(pageW,pageH));
+
+    const factor=Math.min(
+     1,
+     maxSide/Math.max(pageW,pageH)
+    );
+
     pageW*=factor;
     pageH*=factor;
+
    }else{
+
     const size=pdf.internal.pageSize;
+
     pageW=size.getWidth();
     pageH=size.getHeight();
+
    }
 
    if(i>0){
+
     if(isFit){
      pdf.addPage([pageW,pageH],"portrait");
     }else{
      pdf.addPage(paper.value,orientation.value);
     }
+
    }else if(isFit){
+
     pdf.deletePage(1);
     pdf.addPage([pageW,pageH],"portrait");
+
    }
 
    const availableW=Math.max(1,pageW-marginMM*2);
    const availableH=Math.max(1,pageH-marginMM*2);
-   const ratio=Math.min(availableW/img.width,availableH/img.height);
+
+   const ratio=Math.min(
+    availableW/img.width,
+    availableH/img.height
+   );
+
    const drawW=img.width*ratio;
    const drawH=img.height*ratio;
+
    const x=(pageW-drawW)/2;
    const y=(pageH-drawH)/2;
 
    const canvas=document.createElement("canvas");
+
    canvas.width=img.naturalWidth||img.width;
    canvas.height=img.naturalHeight||img.height;
+
    const ctx=canvas.getContext("2d");
 
-   const isJpeg=item.file.type==="image/jpeg"||item.file.type==="image/jpg";
+   const isJpeg=
+    item.file.type==="image/jpeg"||
+    item.file.type==="image/jpg";
+
    if(isJpeg){
+
     ctx.drawImage(img,0,0);
+
    }else{
+
     ctx.fillStyle="#ffffff";
     ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(img,0,0);
+
    }
 
    const data=canvas.toDataURL("image/jpeg",0.94);
-   pdf.addImage(data,"JPEG",x,y,drawW,drawH,undefined,"FAST");
+
+   pdf.addImage(
+    data,
+    "JPEG",
+    x,
+    y,
+    drawW,
+    drawH,
+    undefined,
+    "FAST"
+   );
+
    canvas.width=1;
    canvas.height=1;
+
   }
 
   showStatus("Preparing your PDF...");
+
   pdf.save("clipforge-images.pdf");
+
   showStatus("Success! Your PDF has been created and downloaded.");
+
  }catch(error){
-  showStatus(error.message||"Could not create PDF. Try smaller images.",true);
+
+  showStatus(
+   error.message||"Could not create PDF. Try smaller images.",
+   true
+  );
+
  }finally{
+
   busy=false;
   render();
+
  }
+
 });
 
 render();
+
 })();
 </script>
+
 </body>
 </html>
