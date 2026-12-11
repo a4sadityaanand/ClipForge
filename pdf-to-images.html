@@ -1,11 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF to Images | ClipForge</title>
+
+<title>PDF to JPG & PNG Converter Online Free | ClipForge</title>
+<meta name="description" content="Convert PDF pages to JPG or PNG images online for free with ClipForge. Choose page ranges, adjust image resolution, preview results and download images directly in your browser.">
+<meta name="keywords" content="PDF to images, PDF to JPG, PDF to PNG, convert PDF to image, PDF page to JPG, PDF page to PNG, online PDF converter, free PDF to image converter">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://clipforge-tools.netlify.app/pdf-to-images.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF to JPG & PNG Converter | ClipForge">
+<meta property="og:description" content="Convert PDF pages into JPG or PNG images in your browser. Choose pages and image resolution.">
+<meta property="og:url" content="https://clipforge-tools.netlify.app/pdf-to-images.html">
+<meta property="og:site_name" content="ClipForge">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PDF to JPG & PNG Converter | ClipForge">
+<meta name="twitter:description" content="Convert PDF pages to JPG or PNG images online for free with ClipForge.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ClipForge PDF to Images",
+  "url": "https://clipforge-tools.netlify.app/pdf-to-images.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser and internet access to load the PDF library",
+  "description": "A browser-based tool to convert PDF pages into JPG or PNG images, select page ranges and choose image resolution.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I convert PDF pages to JPG or PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a PDF file, select JPG or PNG, choose the image resolution and pages, then click Convert to Images. Download each converted page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert only selected PDF pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select Choose page range and enter page numbers or ranges, such as 1-3, 5, 8-10."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded to ClipForge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The PDF is processed in your browser and is not uploaded to the ClipForge server. Internet access is required to load the PDF processing library."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose the image quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can choose Standard (1x), High (1.5x) or Very high (2x) resolution before converting."
+      }
+    }
+  ]
+}
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#070b09;color:#eaffef;font-family:Arial,sans-serif}
@@ -14,6 +89,7 @@ header{padding:20px 6%;border-bottom:1px solid #254432;display:flex;justify-cont
 header a:last-child{color:#8cecff;text-decoration:none}
 main{max-width:850px;width:92%;margin:40px auto}
 h1{font-size:34px;margin-bottom:8px}
+h2{color:#39ff75}
 p{color:#b0c5b6;line-height:1.6}
 .panel{background:#0d1511;border:1px solid #294735;border-radius:16px;padding:22px}
 .drop{padding:30px 15px;text-align:center;border:2px dashed #39a75f;border-radius:12px;background:#0a1710}
@@ -24,7 +100,7 @@ input[type=file]{display:none}
 .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-top:22px}
 .field{background:#122019;padding:15px;border-radius:10px;border:1px solid #294735}
 label{display:block;margin-bottom:9px;font-weight:bold}
-select,input[type=number]{width:100%;padding:10px;border-radius:7px;border:1px solid #426251;background:#07100b;color:white}
+select,input[type=number],input[type=text]{width:100%;padding:10px;border-radius:7px;border:1px solid #426251;background:#07100b;color:white}
 .actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .actions button{flex:1;min-width:150px}
 #status{display:none;padding:13px;margin-top:16px;border-radius:9px;line-height:1.5}
@@ -37,10 +113,17 @@ select,input[type=number]{width:100%;padding:10px;border-radius:7px;border:1px s
 .image-card p{overflow-wrap:anywhere;font-size:13px}
 .image-card a{display:block;text-align:center;margin-top:10px;padding:10px;background:#39ff75;color:#061009;text-decoration:none;border-radius:7px;font-weight:bold}
 .note{font-size:13px;margin-top:20px}
+.seo-content{margin-top:30px;padding:22px;background:#0d1511;border:1px solid #294735;border-radius:16px}
+.seo-content h2{font-size:23px}
+.seo-content h3{color:#8cecff;margin-top:22px}
+.seo-content a{color:#8cecff}
+.seo-content li{color:#b0c5b6;line-height:1.7;margin-bottom:6px}
 footer{text-align:center;color:#819589;padding:25px}
-@media(max-width:550px){h1{font-size:29px}.panel{padding:14px}}
+footer a{color:#8cecff;text-decoration:none}
+@media(max-width:550px){h1{font-size:29px}.panel,.seo-content{padding:14px}header{padding:16px 4%}}
 </style>
 </head>
+
 <body>
 <header>
 <a href="index.html" class="logo">ClipForge</a>
@@ -48,8 +131,8 @@ footer{text-align:center;color:#819589;padding:25px}
 </header>
 
 <main>
-<h1>PDF to Images</h1>
-<p>Convert PDF pages into high-quality PNG or JPG images directly in your browser.</p>
+<h1>PDF to JPG & PNG Converter</h1>
+<p>Convert PDF pages into high-quality JPG or PNG images online for free. Select all pages or choose a custom page range, adjust resolution and download each image directly from your browser.</p>
 
 <div class="panel">
 <div class="drop" id="drop">
@@ -101,9 +184,47 @@ footer{text-align:center;color:#819589;padding:25px}
 
 <p class="note">🔒 Privacy: Your PDF is processed in your browser and is not uploaded to the ClipForge server. Internet is needed to load the PDF library. Large PDFs and high resolutions may use significant memory.</p>
 </div>
+
+<section class="seo-content">
+<h2>Convert PDF to Images Online for Free</h2>
+<p>ClipForge PDF to Images is a free online tool that helps you convert PDF pages into JPG or PNG image files. You can use it to turn PDF documents, notes, forms and other pages into images that are easy to preview and download.</p>
+
+<h3>How to convert PDF to JPG or PNG</h3>
+<ol>
+<li>Click <strong>Choose PDF</strong> or drag your PDF file into the upload area.</li>
+<li>Select PNG for higher-quality images or JPG for smaller image files.</li>
+<li>Choose Standard, High or Very high resolution.</li>
+<li>Select all pages or enter a custom page range.</li>
+<li>Click <strong>Convert to Images</strong> and download the images you need.</li>
+</ol>
+
+<h3>Choose the pages and image resolution</h3>
+<p>Convert every page in your PDF or select specific pages using a range such as 1-3, 5, 8-10. The resolution options let you choose Standard (1×), High (1.5×) or Very high (2×), depending on your needs and your device's available memory.</p>
+
+<h3>PDF conversion in your browser</h3>
+<p>Your selected PDF is processed locally in your browser. It is not uploaded to the ClipForge server. The PDF.js library is loaded from a content delivery network, so an internet connection is required when using this tool.</p>
+
+<h3>More free ClipForge tools</h3>
+<ul>
+<li><a href="image-to-pdf.html">Image to PDF Converter</a> — turn images into a PDF document.</li>
+<li><a href="pdf-compressor.html">PDF Compressor</a> — reduce PDF file size.</li>
+<li><a href="pdf-merger.html">PDF Merger</a> — combine PDF files.</li>
+<li><a href="image-compressor.html">Image Compressor</a> — compress images in your browser.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+<p><strong>Can I convert a PDF to JPG?</strong><br>Yes. Select JPG — smaller files from the Image format menu, then click Convert to Images.</p>
+<p><strong>Can I convert a PDF to PNG?</strong><br>Yes. PNG is available in the Image format menu and is selected by default.</p>
+<p><strong>Can I convert only selected pages?</strong><br>Yes. Choose page range and enter page numbers or ranges, for example 1-3, 5, 8-10.</p>
+<p><strong>Is this PDF to image converter free?</strong><br>Yes. You can use this ClipForge tool without paying. Your browser and device capabilities may affect conversion speed and the number of pages you can process comfortably.</p>
+<p><strong>Is my PDF uploaded?</strong><br>No. The PDF is processed in your browser. Internet access is required to load the PDF processing library.</p>
+</section>
 </main>
 
-<footer>ClipForge · PDF Tools</footer>
+<footer>
+<p>ClipForge © 2026. All rights reserved.</p>
+<p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+</footer>
 
 <script>
 (() => {
@@ -191,14 +312,6 @@ function parseRange(text,total){
   return [...set].sort((a,b)=>a-b);
 }
 
-function downloadBlob(blob,name){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=name;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
-
 convert.addEventListener("click",async()=>{
   if(!file||busy)return;
   if(!window.pdfjsLib){
@@ -207,9 +320,10 @@ convert.addEventListener("click",async()=>{
   }
   busy=true;convert.disabled=true;choose.disabled=true;
   results.replaceChildren();
+  let pdf=null;
   try{
     const data=await file.arrayBuffer();
-    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
+    pdf=await pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
     let selectedPages=[];
     if(pages.value==="all"){
       selectedPages=Array.from({length:pdf.numPages},(_,i)=>i+1);
@@ -228,6 +342,7 @@ convert.addEventListener("click",async()=>{
       const viewport=page.getViewport({scale:factor});
       const canvas=document.createElement("canvas");
       const ctx=canvas.getContext("2d");
+      if(!ctx)throw new Error("Your browser could not create an image canvas.");
       canvas.width=Math.ceil(viewport.width);
       canvas.height=Math.ceil(viewport.height);
       if(format.value==="jpeg"){
@@ -259,6 +374,7 @@ convert.addEventListener("click",async()=>{
   }catch(error){
     showStatus(error.message||"Conversion failed. Please try another PDF.",true);
   }finally{
+    if(pdf){try{await pdf.destroy()}catch(e){}}
     busy=false;convert.disabled=!file;choose.disabled=false;
   }
 });
